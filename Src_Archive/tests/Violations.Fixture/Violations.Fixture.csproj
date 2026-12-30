@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      Deliberately broken code. It exists so the architecture rules can be
+      proven to DETECT violations, not merely to pass. Warnings are suppressed
+      because every violation here is intentional.
+    -->
+    <NoWarn>$(NoWarn);CS1998;CA1822;SYSLIB0021;CS0169;CS0414</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+  </ItemGroup>
+
+</Project>

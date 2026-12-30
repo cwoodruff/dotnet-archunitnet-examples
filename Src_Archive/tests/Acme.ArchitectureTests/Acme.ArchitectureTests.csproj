@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TngTech.ArchUnitNET" />
+    <PackageReference Include="TngTech.ArchUnitNET.xUnitV3" />
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <!--
+    ============================================================================
+    THE IMPORTANT PART OF THIS FILE.
+
+    ReferenceOutputAssembly="false" gives build ordering without compile-time
+    coupling. The services are guaranteed to be built before these tests run,
+    but their types are NOT visible to this project's compiler. That matters for
+    two reasons:
+
+      1. It is impossible to accidentally write a test that `using`s a service's
+         internals, which would quietly re-couple everything.
+      2. This project can be dropped into any solution and will analyse whatever
+         services it finds, rather than whatever it was compiled against.
+
+    Assemblies are discovered at run time from the artifacts output directory.
+    See Architecture/ServiceArchitecture.cs.
+    ============================================================================
+  -->
+  <ItemGroup Label="Build ordering only - deliberately not compile references">
+    <ProjectReference Include="../../src/Services/Ordering/Acme.Ordering.Domain/Acme.Ordering.Domain.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Ordering/Acme.Ordering.Contracts/Acme.Ordering.Contracts.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Ordering/Acme.Ordering.Application/Acme.Ordering.Application.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Ordering/Acme.Ordering.Infrastructure/Acme.Ordering.Infrastructure.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Ordering/Acme.Ordering.Api/Acme.Ordering.Api.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Catalog/Acme.Catalog.Domain/Acme.Catalog.Domain.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Catalog/Acme.Catalog.Contracts/Acme.Catalog.Contracts.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Catalog/Acme.Catalog.Application/Acme.Catalog.Application.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Catalog/Acme.Catalog.Infrastructure/Acme.Catalog.Infrastructure.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/Services/Catalog/Acme.Catalog.Api/Acme.Catalog.Api.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../Violations.Fixture/Violations.Fixture.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

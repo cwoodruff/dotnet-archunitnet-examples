@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Catalog/">
+    <Project Path="src/Services/Catalog/Acme.Catalog.Api/Acme.Catalog.Api.csproj" />
+    <Project Path="src/Services/Catalog/Acme.Catalog.Application/Acme.Catalog.Application.csproj" />
+    <Project Path="src/Services/Catalog/Acme.Catalog.Contracts/Acme.Catalog.Contracts.csproj" />
+    <Project Path="src/Services/Catalog/Acme.Catalog.Domain/Acme.Catalog.Domain.csproj" />
+    <Project Path="src/Services/Catalog/Acme.Catalog.Infrastructure/Acme.Catalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Ordering/">
+    <Project Path="src/Services/Ordering/Acme.Ordering.Api/Acme.Ordering.Api.csproj" />
+    <Project Path="src/Services/Ordering/Acme.Ordering.Application/Acme.Ordering.Application.csproj" />
+    <Project Path="src/Services/Ordering/Acme.Ordering.Contracts/Acme.Ordering.Contracts.csproj" />
+    <Project Path="src/Services/Ordering/Acme.Ordering.Domain/Acme.Ordering.Domain.csproj" />
+    <Project Path="src/Services/Ordering/Acme.Ordering.Infrastructure/Acme.Ordering.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Acme.ArchitectureTests/Acme.ArchitectureTests.csproj" />
+    <Project Path="tests/Violations.Fixture/Violations.Fixture.csproj" />
+  </Folder>
+</Solution>
